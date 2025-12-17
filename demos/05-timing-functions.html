@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5. Timing Functions</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* TIMING FUNCTIONS */
+        .timing-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .timing-demo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .timing-label {
+            width: 150px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #667eea;
+            flex-shrink: 0;
+        }
+
+        .timing-track {
+            flex: 1;
+            height: 50px;
+            background: #e0e0e0;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .timing-ball {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            position: absolute;
+            left: 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .timing-track:hover .timing-ball {
+            left: calc(100% - 50px);
+        }
+
+        .timing-ease .timing-ball {
+            transition: left 2s ease;
+        }
+
+        .timing-linear .timing-ball {
+            transition: left 2s linear;
+        }
+
+        .timing-ease-in .timing-ball {
+            transition: left 2s ease-in;
+        }
+
+        .timing-ease-out .timing-ball {
+            transition: left 2s ease-out;
+        }
+
+        .timing-ease-in-out .timing-ball {
+            transition: left 2s ease-in-out;
+        }
+
+        .timing-cubic .timing-ball {
+            transition: left 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .timing-steps .timing-ball {
+            transition: left 2s steps(8, end);
+        }
+
+        /* Gráficas visuales */
+        .curve-visual {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .curve-visual svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .comparison-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .comparison-item h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .explanation code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-home">
+        <a href="index.html" class="btn-home">← Inicio</a>
+    </nav>
+
+    <div class="container">
+        <h1>5. Timing Functions</h1>
+        <p class="subtitle">Controla la aceleración de tus animaciones</p>
+
+        <div class="content">
+            <div class="explanation">
+                <h3>¿Qué son las Timing Functions?</h3>
+                <p>Las timing functions (funciones de temporización) controlan cómo cambia la velocidad de una animación
+                    o transición a lo largo del tiempo. Determinan la curva de aceleración.</p>
+                <p style="margin-top: 10px;"><strong>Se aplican a:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>transition-timing-function</code></li>
+                    <li><code>animation-timing-function</code></li>
+                </ul>
+            </div>
+
+            <h2 style="color: #667eea; margin: 30px 0 20px;">Comparación Visual</h2>
+            <p style="margin-bottom: 20px; color: #666;">Pasa el mouse sobre cada pista para ver la diferencia en la
+                aceleración</p>
+
+            <div class="timing-container">
+                <!-- Ease -->
+                <div class="timing-demo">
+                    <div class="timing-label">ease</div>
+                    <div class="timing-track timing-ease">
+                        <div class="timing-ball"></div>
+                    </div>
+                </div>
+
+                <!-- Linear -->
+                <div class="timing-demo">
+                    <div class="timing-label">linear</div>
+                    <div class="timing-track timing-linear">
+                        <div class="timing-ball"></div>
+                    </div>
+                </div>
+
+                <!-- Ease-in -->
+                <div class="timing-demo">
+                    <div class="timing-label">ease-in</div>
+                    <div class="timing-track timing-ease-in">
+                        <div class="timing-ball"></div>
+                    </div>
+                </div>
+
+                <!-- Ease-out -->
+                <div class="timing-demo">
+                    <div class="timing-label">ease-out</div>
+                    <div class="timing-track timing-ease-out">
+                        <div class="timing-ball"></div>
+                    </div>
+                </div>
+
+                <!-- Ease-in-out -->
+                <div class="timing-demo">
+                    <div class="timing-label">ease-in-out</div>
+                    <div class="timing-track timing-ease-in-out">
+                        <div class="timing-ball"></div>
+                    </div>
+                </div>
+
+                <!-- Cubic Bezier -->
+                <div class="timing-demo">
+                    <div class="timing-label">cubic-bezier (bounce)</div>
+                    <div class="timing-track timing-cubic">
+                        <div class="timing-ball"></div>
+                    </div>
+                </div>
+
+                <!-- Steps -->
+                <div class="timing-demo">
+                    <div class="timing-label">steps(8, end)</div>
+                    <div class="timing-track timing-steps">
+                        <div class="timing-ball"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation" style="margin-top: 40px;">
+                <h3>Funciones Predefinidas</h3>
+                <div class="comparison-grid">
+                    <div class="comparison-item">
+                        <h4>ease</h4>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Por defecto</p>
+                        <div class="code-block" style="font-size: 0.75rem;">
+                            cubic-bezier(0.25, 0.1, 0.25, 1)
+                        </div>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Lento → Rápido → Lento</p>
+                    </div>
+
+                    <div class="comparison-item">
+                        <h4>linear</h4>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Velocidad constante</p>
+                        <div class="code-block" style="font-size: 0.75rem;">
+                            cubic-bezier(0, 0, 1, 1)
+                        </div>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Velocidad uniforme</p>
+                    </div>
+
+                    <div class="comparison-item">
+                        <h4>ease-in</h4>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Acelera al inicio</p>
+                        <div class="code-block" style="font-size: 0.75rem;">
+                            cubic-bezier(0.42, 0, 1, 1)
+                        </div>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Lento → Rápido</p>
+                    </div>
+
+                    <div class="comparison-item">
+                        <h4>ease-out</h4>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Desacelera al final</p>
+                        <div class="code-block" style="font-size: 0.75rem;">
+                            cubic-bezier(0, 0, 0.58, 1)
+                        </div>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Rápido → Lento</p>
+                    </div>
+
+                    <div class="comparison-item">
+                        <h4>ease-in-out</h4>
+                        <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">Acelera y desacelera</p>
+                        <div class="code-block" style="font-size: 0.75rem;">
+                            cubic-bezier(0.42, 0, 0.58, 1)
+                        </div>
+                        <p style="font-size: 0.85rem; margin-top: 10px;">Lento → Rápido → Lento</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h3>Cubic Bezier Personalizado</h3>
+                <p>Crea curvas de aceleración personalizadas con <code>cubic-bezier(x1, y1, x2, y2)</code></p>
+                <div class="code-block" style="margin-top: 10px;">
+                    /* Bounce effect */
+                    timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+                    /* Smooth */
+                    timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+
+                    /* Sharp */
+                    timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+
+                    /* Anticipate */
+                    timing-function: cubic-bezier(0.36, 0, 0.66, -0.56);
+                </div>
+                <p style="margin-top: 15px;">🔧 <strong>Herramienta:</strong> <a href="https://cubic-bezier.com"
+                        target="_blank" style="color: #667eea;">cubic-bezier.com</a> para crear curvas personalizadas
+                </p>
+            </div>
+
+            <div class="explanation">
+                <h3>Steps - Animaciones Discretas</h3>
+                <p>Crea animaciones por pasos en lugar de suaves. Ideal para sprites y efectos de píxel art.</p>
+                <div class="code-block" style="margin-top: 10px;">
+                    /* Sintaxis */
+                    timing-function: steps(número, posición);
+
+                    /* Ejemplos */
+                    timing-function: steps(4, end); /* 4 pasos, cambio al final */
+                    timing-function: steps(10, start); /* 10 pasos, cambio al inicio */
+                    timing-function: step-start; /* Equivale a steps(1, start) */
+                    timing-function: step-end; /* Equivale a steps(1, end) */
+                </div>
+                <p style="margin-top: 15px;"><strong>Uso común:</strong> Animaciones de sprites, efectos de máquina de
+                    escribir, contadores</p>
+            </div>
+
+            <div class="explanation">
+                <h3>💡 Consejos</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><code>ease-out</code> es ideal para elementos que aparecen (se siente natural)</li>
+                    <li><code>ease-in</code> funciona bien para elementos que desaparecen</li>
+                    <li><code>ease-in-out</code> es bueno para movimientos que empiezan y terminan en reposo</li>
+                    <li><code>linear</code> es perfecto para rotaciones continuas y loaders</li>
+                    <li>Experimenta con cubic-bezier para efectos únicos (bounce, elastic, etc.)</li>
+                    <li>Usa <code>steps()</code> para animaciones de sprites y efectos retro</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

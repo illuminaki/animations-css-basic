@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8. Loaders y Spinners</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* LOADERS Y SPINNERS */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounce-loader {
+
+            0%,
+            80%,
+            100% {
+                transform: scale(0);
+            }
+
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes dots {
+
+            0%,
+            20% {
+                color: rgba(0, 0, 0, 0);
+                text-shadow: .25em 0 0 rgba(0, 0, 0, 0), .5em 0 0 rgba(0, 0, 0, 0);
+            }
+
+            40% {
+                color: #667eea;
+                text-shadow: .25em 0 0 rgba(0, 0, 0, 0), .5em 0 0 rgba(0, 0, 0, 0);
+            }
+
+            60% {
+                text-shadow: .25em 0 0 #667eea, .5em 0 0 rgba(0, 0, 0, 0);
+            }
+
+            80%,
+            100% {
+                text-shadow: .25em 0 0 #667eea, .5em 0 0 #667eea;
+            }
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bar-progress {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(400%);
+            }
+        }
+
+        @keyframes skeleton-loading {
+            0% {
+                background-position: -200% 0;
+            }
+
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* Spinner Circular */
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* Dots Bouncing */
+        .loader-dots {
+            display: flex;
+            gap: 10px;
+        }
+
+        .loader-dots div {
+            width: 15px;
+            height: 15px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: bounce-loader 1.4s infinite ease-in-out both;
+        }
+
+        .loader-dots div:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+
+        .loader-dots div:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+
+        /* Text Loader */
+        .loader-text::after {
+            content: 'Cargando';
+            animation: dots 2s infinite;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        /* Dual Ring */
+        .loader-dual-ring {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-bottom: 5px solid #764ba2;
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+        }
+
+        /* Pulse Ring */
+        .loader-pulse {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .loader-pulse::before,
+        .loader-pulse::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            animation: pulse-ring 1.5s ease-out infinite;
+        }
+
+        .loader-pulse::after {
+            animation-delay: 0.75s;
+        }
+
+        /* Progress Bar */
+        .loader-progress {
+            width: 200px;
+            height: 6px;
+            background: #f3f3f3;
+            border-radius: 3px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loader-progress::after {
+            content: '';
+            position: absolute;
+            width: 25%;
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 3px;
+            animation: bar-progress 1.5s ease-in-out infinite;
+        }
+
+        /* Skeleton */
+        .loader-skeleton {
+            width: 200px;
+            height: 80px;
+            background: linear-gradient(90deg,
+                    #f0f0f0 25%,
+                    #e0e0e0 50%,
+                    #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        /* Spinner Gradient */
+        .loader-gradient {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg,
+                    transparent,
+                    #667eea,
+                    #764ba2,
+                    transparent);
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-gradient::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Bars */
+        .loader-bars {
+            display: flex;
+            gap: 5px;
+            align-items: flex-end;
+            height: 50px;
+        }
+
+        .loader-bars div {
+            width: 8px;
+            background: #667eea;
+            border-radius: 4px;
+            animation: barHeight 1s ease-in-out infinite;
+        }
+
+        .loader-bars div:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .loader-bars div:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .loader-bars div:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .loader-bars div:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .loader-bars div:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes barHeight {
+
+            0%,
+            100% {
+                height: 10px;
+            }
+
+            50% {
+                height: 50px;
+            }
+        }
+
+        /* Orbit */
+        .loader-orbit {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .loader-orbit::before,
+        .loader-orbit::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #667eea;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+        }
+
+        .loader-orbit::before {
+            animation: orbit 1.5s linear infinite;
+        }
+
+        .loader-orbit::after {
+            background: #764ba2;
+            animation: orbit 1.5s linear infinite reverse;
+        }
+
+        @keyframes orbit {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) translateX(20px);
+            }
+
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg) translateX(20px);
+            }
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .explanation code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-home">
+        <a href="index.html" class="btn-home">← Inicio</a>
+    </nav>
+
+    <div class="container">
+        <h1>8. Loaders y Spinners</h1>
+        <p class="subtitle">Indicadores de carga para mejorar la experiencia de espera</p>
+
+        <div class="content">
+            <div class="explanation">
+                <h3>Importancia de los Loaders</h3>
+                <p>Los loaders proporcionan retroalimentación visual durante procesos de carga, reduciendo la percepción
+                    del tiempo de espera y mejorando la experiencia del usuario.</p>
+                <p style="margin-top: 10px;"><strong>Tipos principales:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>Spinners:</strong> Para tiempos de carga indeterminados</li>
+                    <li><strong>Progress bars:</strong> Para procesos con progreso conocido</li>
+                    <li><strong>Skeletons:</strong> Para pre-visualizar contenido</li>
+                </ul>
+            </div>
+
+            <h2 style="color: #667eea; margin: 30px 0 20px;">Spinners Clásicos</h2>
+
+            <div class="demo-grid">
+                <!-- Spinner Circular -->
+                <div class="demo-item">
+                    <div class="demo-label">Spinner Circular</div>
+                    <div class="loader-spinner"></div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        border: 5px solid #f3f3f3;
+                        border-top: 5px solid #667eea;
+                        animation: spin 1s linear infinite;
+                    </div>
+                </div>
+
+                <!-- Dual Ring -->
+                <div class="demo-item">
+                    <div class="demo-label">Dual Ring</div>
+                    <div class="loader-dual-ring"></div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        border-top: 5px solid #667eea;
+                        border-bottom: 5px solid #764ba2;
+                    </div>
+                </div>
+
+                <!-- Gradient Spinner -->
+                <div class="demo-item">
+                    <div class="demo-label">Gradient Spinner</div>
+                    <div class="loader-gradient" style="position: relative;"></div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        background: conic-gradient(
+                        from 0deg, transparent, #667eea
+                        );
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="color: #667eea; margin: 40px 0 20px;">Dots y Puntos</h2>
+
+            <div class="demo-grid">
+                <!-- Bouncing Dots -->
+                <div class="demo-item">
+                    <div class="demo-label">Bouncing Dots</div>
+                    <div class="loader-dots">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: bounce-loader 1.4s infinite;
+                        animation-delay: -0.32s / -0.16s / 0s;
+                    </div>
+                </div>
+
+                <!-- Text Loader -->
+                <div class="demo-item">
+                    <div class="demo-label">Text Loader</div>
+                    <div class="loader-text"></div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        ::after { content: 'Cargando'; }
+                        animation: dots 2s infinite;
+                    </div>
+                </div>
+
+                <!-- Pulse Ring -->
+                <div class="demo-item">
+                    <div class="demo-label">Pulse Ring</div>
+                    <div class="loader-pulse"></div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        ::before, ::after {
+                        animation: pulse-ring 1.5s infinite;
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="color: #667eea; margin: 40px 0 20px;">Barras y Skeleton</h2>
+
+            <div class="demo-grid">
+                <!-- Progress Bar -->
+                <div class="demo-item">
+                    <div class="demo-label">Progress Bar</div>
+                    <div class="loader-progress"></div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        ::after {
+                        width: 25%;
+                        animation: bar-progress 1.5s infinite;
+                        }
+                    </div>
+                </div>
+
+                <!-- Skeleton -->
+                <div class="demo-item">
+                    <div class="demo-label">Skeleton Loading</div>
+                    <div class="loader-skeleton"></div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        background: linear-gradient(
+                        90deg, #f0f0f0, #e0e0e0, #f0f0f0
+                        );
+                        background-size: 200% 100%;
+                    </div>
+                </div>
+
+                <!-- Bars -->
+                <div class="demo-item">
+                    <div class="demo-label">Animated Bars</div>
+                    <div class="loader-bars">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: barHeight 1s ease-in-out;
+                        animation-delay: escalonado
+                    </div>
+                </div>
+
+                <!-- Orbit -->
+                <div class="demo-item">
+                    <div class="demo-label">Orbit</div>
+                    <div class="loader-orbit"></div>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        ::before, ::after {
+                        animation: orbit 1.5s linear infinite;
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation" style="margin-top: 40px;">
+                <h3>Cuándo Usar Cada Tipo</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Spinners circulares:</strong> Carga general, tiempo indeterminado</li>
+                    <li><strong>Dots:</strong> Procesos cortos, interfaces minimalistas</li>
+                    <li><strong>Progress bars:</strong> Cuando conoces el porcentaje de progreso</li>
+                    <li><strong>Skeleton screens:</strong> Carga de contenido, mejora percepción de velocidad</li>
+                    <li><strong>Bars animadas:</strong> Procesamiento de audio/datos</li>
+                </ul>
+            </div>
+
+            <div class="explanation">
+                <h3>💡 Mejores Prácticas</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>Muestra loaders solo para procesos > 1 segundo</li>
+                    <li>Usa skeleton screens para mejorar la percepción de velocidad</li>
+                    <li>Mantén las animaciones suaves y no distractivas</li>
+                    <li>Considera usar <code>will-change: transform</code> para mejor rendimiento</li>
+                    <li>Añade mensajes de texto cuando sea apropiado ("Cargando...", "Procesando...")</li>
+                    <li>Para procesos largos, muestra progreso específico si es posible</li>
+                </ul>
+            </div>
+
+            <div class="explanation">
+                <h3>Código Reutilizable</h3>
+                <div class="code-block" style="margin-top: 10px;">
+                    /* Spinner básico reutilizable */
+                    .spinner {
+                    width: 40px;
+                    height: 40px;
+                    border: 4px solid rgba(0,0,0,0.1);
+                    border-top-color: currentColor;
+                    border-radius: 50%;
+                    animation: spin 1s linear infinite;
+                    }
+
+                    @keyframes spin {
+                    to { transform: rotate(360deg); }
+                    }
+
+                    /* Uso */
+                    &lt;div class="spinner" style="color: #667eea;"&gt;&lt;/div&gt;
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

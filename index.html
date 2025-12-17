@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animaciones CSS - Índice</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .topic-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .topic-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .topic-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .topic-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .topic-concepts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .concept-tag {
+            background: #f0f0f0;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #667eea;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .topics-grid {
+                padding: 20px;
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hero">
+        <h1>Animaciones CSS</h1>
+        <p>Aprende animaciones CSS desde lo más básico hasta lo más avanzado con ejemplos interactivos</p>
+    </div>
+
+    <div class="topics-grid">
+        <!-- Tema 1: Transiciones -->
+        <a href="demos/01-transiciones.html" class="topic-card">
+            <div class="topic-number">1</div>
+            <h2 class="topic-title">Transiciones CSS</h2>
+            <p class="topic-description">
+                Aprende a crear cambios suaves entre estados usando transiciones. Ideal para efectos hover y cambios de
+                estado.
+            </p>
+            <div class="topic-concepts">
+                <span class="concept-tag">transition</span>
+                <span class="concept-tag">duration</span>
+                <span class="concept-tag">timing-function</span>
+                <span class="concept-tag">delay</span>
+            </div>
+        </a>
+
+        <!-- Tema 2: Transformaciones 2D -->
+        <a href="demos/02-transformaciones-2d.html" class="topic-card">
+            <div class="topic-number">2</div>
+            <h2 class="topic-title">Transformaciones 2D</h2>
+            <p class="topic-description">
+                Mueve, rota, escala e inclina elementos en el plano 2D. Fundamentos esenciales para animaciones.
+            </p>
+            <div class="topic-concepts">
+                <span class="concept-tag">translate</span>
+                <span class="concept-tag">rotate</span>
+                <span class="concept-tag">scale</span>
+                <span class="concept-tag">skew</span>
+            </div>
+        </a>
+
+        <!-- Tema 3: Transformaciones 3D -->
+        <a href="demos/03-transformaciones-3d.html" class="topic-card">
+            <div class="topic-number">3</div>
+            <h2 class="topic-title">Transformaciones 3D</h2>
+            <p class="topic-description">
+                Añade profundidad y perspectiva a tus elementos. Crea efectos de flip, rotación 3D y más.
+            </p>
+            <div class="topic-concepts">
+                <span class="concept-tag">perspective</span>
+                <span class="concept-tag">rotateX/Y/Z</span>
+                <span class="concept-tag">card-flip</span>
+                <span class="concept-tag">backface-visibility</span>
+            </div>
+        </a>
+
+        <!-- Tema 4: Keyframes -->
+        <a href="demos/04-keyframes.html" class="topic-card">
+            <div class="topic-number">4</div>
+            <h2 class="topic-title">Keyframes y Animaciones</h2>
+            <p class="topic-description">
+                Define animaciones complejas con múltiples estados. Bounce, pulse, shake y más efectos.
+            </p>
+            <div class="topic-concepts">
+                <span class="concept-tag">@keyframes</span>
+                <span class="concept-tag">animation</span>
+                <span class="concept-tag">iteration-count</span>
+                <span class="concept-tag">direction</span>
+            </div>
+        </a>
+
+        <!-- Tema 5: Timing Functions -->
+        <a href="demos/05-timing-functions.html" class="topic-card">
+            <div class="topic-number">5</div>
+            <h2 class="topic-title">Timing Functions</h2>
+            <p class="topic-description">
+                Controla la aceleración de tus animaciones. Compara visualmente diferentes curvas de velocidad.
+            </p>
+            <div class="topic-concepts">
+                <span class="concept-tag">ease</span>
+                <span class="concept-tag">linear</span>
+                <span class="concept-tag">cubic-bezier</span>
+                <span class="concept-tag">steps</span>
+            </div>
+        </a>
+
+        <!-- Tema 6: Animaciones Avanzadas -->
+        <a href="demos/06-animaciones-avanzadas.html" class="topic-card">
+            <div class="topic-number">6</div>
+            <h2 class="topic-title">Animaciones Avanzadas</h2>
+            <p class="topic-description">
+                Efectos sofisticados como float, glow, gradientes animados y efecto de máquina de escribir.
+            </p>
+            <div class="topic-concepts">
+                <span class="concept-tag">float</span>
+                <span class="concept-tag">glow</span>
+                <span class="concept-tag">gradient</span>
+                <span class="concept-tag">typing</span>
+            </div>
+        </a>
+
+        <!-- Tema 7: Botones Animados -->
+        <a href="demos/07-botones-animados.html" class="topic-card">
+            <div class="topic-number">7</div>
+            <h2 class="topic-title">Botones Animados</h2>
+            <p class="topic-description">
+                Colección de efectos para botones: elevación, ripple, gradientes deslizantes y más.
+            </p>
+            <div class="topic-concepts">
+                <span class="concept-tag">hover-effects</span>
+                <span class="concept-tag">ripple</span>
+                <span class="concept-tag">gradient-slide</span>
+                <span class="concept-tag">elevate</span>
+            </div>
+        </a>
+
+        <!-- Tema 8: Loaders -->
+        <a href="demos/08-loaders.html" class="topic-card">
+            <div class="topic-number">8</div>
+            <h2 class="topic-title">Loaders y Spinners</h2>
+            <p class="topic-description">
+                Indicadores de carga animados: spinners, dots, barras de progreso y efectos de texto.
+            </p>
+            <div class="topic-concepts">
+                <span class="concept-tag">spinner</span>
+                <span class="concept-tag">dots</span>
+                <span class="concept-tag">progress</span>
+                <span class="concept-tag">skeleton</span>
+            </div>
+        </a>
+    </div>
+
+    <div class="footer">
+        <p><a href="teoria/teoria-animaciones-css.md">Ver Teoría Completa</a> |
+            <a href="README.md">Documentación</a>
+        </p>
+        <p style="margin-top: 20px; opacity: 0.8;">
+            Creado para aprender CSS Animations
+        </p>
+    </div>
+</body>
+
+</html>

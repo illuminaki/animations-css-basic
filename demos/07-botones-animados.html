@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7. Botones Animados</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* BOTONES ANIMADOS */
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .button-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+        }
+
+        /* Botón 1: Elevate */
+        .btn-elevate {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .btn-elevate:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Botón 2: Scale */
+        .btn-scale {
+            background: #3498db;
+        }
+
+        .btn-scale:hover {
+            background: #2980b9;
+            transform: scale(1.08);
+        }
+
+        /* Botón 3: Rotate */
+        .btn-rotate {
+            background: #e74c3c;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .btn-rotate:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        /* Botón 4: Ripple */
+        .btn-ripple {
+            background: #2ecc71;
+        }
+
+        .btn-ripple::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-ripple:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        /* Botón 5: Gradient Slide */
+        .btn-gradient {
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            background-size: 200% 100%;
+            transition: background-position 0.5s ease;
+        }
+
+        .btn-gradient:hover {
+            background-position: 100% 0;
+        }
+
+        /* Botón 6: Border Grow */
+        .btn-border {
+            background: transparent;
+            color: #667eea;
+            border: 3px solid #667eea;
+            position: relative;
+        }
+
+        .btn-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: #667eea;
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-border:hover {
+            color: white;
+        }
+
+        .btn-border:hover::before {
+            width: 100%;
+        }
+
+        /* Botón 7: Shine */
+        .btn-shine {
+            background: #9b59b6;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(30deg);
+            transition: left 0.5s ease;
+        }
+
+        .btn-shine:hover::after {
+            left: 200%;
+        }
+
+        /* Botón 8: Bounce */
+        .btn-bounce {
+            background: #f39c12;
+        }
+
+        .btn-bounce:hover {
+            animation: btnBounce 0.6s ease;
+        }
+
+        @keyframes btnBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            25% {
+                transform: translateY(-10px);
+            }
+
+            50% {
+                transform: translateY(0);
+            }
+
+            75% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Botón 9: Neon */
+        .btn-neon {
+            background: #1a1a1a;
+            color: #00ff88;
+            border: 2px solid #00ff88;
+            box-shadow: 0 0 5px #00ff88;
+        }
+
+        .btn-neon:hover {
+            box-shadow:
+                0 0 10px #00ff88,
+                0 0 20px #00ff88,
+                0 0 30px #00ff88,
+                inset 0 0 10px #00ff88;
+        }
+
+        /* Botón 10: Split */
+        .btn-split {
+            background: transparent;
+            color: #667eea;
+            border: 3px solid #667eea;
+            position: relative;
+        }
+
+        .btn-split::before,
+        .btn-split::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 50%;
+            background: #667eea;
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-split::before {
+            top: 0;
+            left: 0;
+        }
+
+        .btn-split::after {
+            bottom: 0;
+            right: 0;
+        }
+
+        .btn-split:hover {
+            color: white;
+        }
+
+        .btn-split:hover::before,
+        .btn-split:hover::after {
+            width: 100%;
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .explanation code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-home">
+        <a href="index.html" class="btn-home">← Inicio</a>
+    </nav>
+
+    <div class="container">
+        <h1>7. Botones Animados</h1>
+        <p class="subtitle">Efectos interactivos para mejorar la experiencia del usuario</p>
+
+        <div class="content">
+            <div class="explanation">
+                <h3>Importancia de los Botones Animados</h3>
+                <p>Los botones son elementos clave de interacción. Añadir animaciones sutiles mejora la
+                    retroalimentación visual y hace que la interfaz se sienta más viva y responsive.</p>
+                <p style="margin-top: 10px;"><strong>Principios clave:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li>Las animaciones deben ser rápidas (0.2s - 0.4s)</li>
+                    <li>Deben indicar claramente que el elemento es interactivo</li>
+                    <li>No deben distraer del contenido principal</li>
+                </ul>
+            </div>
+
+            <h2 style="color: #667eea; margin: 30px 0 20px;">Colección de Efectos</h2>
+
+            <div class="button-grid">
+                <!-- Elevate -->
+                <div class="button-demo">
+                    <button class="btn btn-elevate">Elevate</button>
+                    <div class="demo-label">Elevación con Sombra</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        transform: translateY(-5px);
+                        box-shadow: 0 15px 30px rgba(...);
+                    </div>
+                </div>
+
+                <!-- Scale -->
+                <div class="button-demo">
+                    <button class="btn btn-scale">Scale</button>
+                    <div class="demo-label">Escala Simple</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        transform: scale(1.08);
+                        background: #2980b9;
+                    </div>
+                </div>
+
+                <!-- Rotate -->
+                <div class="button-demo">
+                    <button class="btn btn-rotate">Rotate & Scale</button>
+                    <div class="demo-label">Rotación con Bounce</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        transform: rotate(5deg) scale(1.05);
+                        cubic-bezier(0.68, -0.55, 0.265, 1.55);
+                    </div>
+                </div>
+
+                <!-- Ripple -->
+                <div class="button-demo">
+                    <button class="btn btn-ripple">Ripple Effect</button>
+                    <div class="demo-label">Efecto de Onda</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        ::before {
+                        width: 0 → 400px;
+                        background: rgba(255,255,255,0.3);
+                        }
+                    </div>
+                </div>
+
+                <!-- Gradient Slide -->
+                <div class="button-demo">
+                    <button class="btn btn-gradient">Gradient Slide</button>
+                    <div class="demo-label">Gradiente Deslizante</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        background-size: 200% 100%;
+                        background-position: 100% 0;
+                    </div>
+                </div>
+
+                <!-- Border Grow -->
+                <div class="button-demo">
+                    <button class="btn btn-border">Border Grow</button>
+                    <div class="demo-label">Crecimiento de Fondo</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        ::before {
+                        width: 0 → 100%;
+                        background: #667eea;
+                        }
+                    </div>
+                </div>
+
+                <!-- Shine -->
+                <div class="button-demo">
+                    <button class="btn btn-shine">Shine Effect</button>
+                    <div class="demo-label">Efecto de Brillo</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        ::after {
+                        left: -100% → 200%;
+                        background: linear-gradient(...);
+                        }
+                    </div>
+                </div>
+
+                <!-- Bounce -->
+                <div class="button-demo">
+                    <button class="btn btn-bounce">Bounce</button>
+                    <div class="demo-label">Rebote al Hover</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        animation: btnBounce 0.6s ease;
+                        /* Keyframes con rebote */
+                    </div>
+                </div>
+
+                <!-- Neon -->
+                <div class="button-demo">
+                    <button class="btn btn-neon">Neon Glow</button>
+                    <div class="demo-label">Efecto Neón</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        box-shadow:
+                        0 0 10px #00ff88,
+                        0 0 20px #00ff88;
+                    </div>
+                </div>
+
+                <!-- Split -->
+                <div class="button-demo">
+                    <button class="btn btn-split">Split Fill</button>
+                    <div class="demo-label">Relleno Dividido</div>
+                    <div class="code-block" style="font-size: 0.7rem; width: 100%;">
+                        ::before { top: 0; }
+                        ::after { bottom: 0; }
+                        width: 0 → 100%;
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation" style="margin-top: 40px;">
+                <h3>Técnicas Comunes</h3>
+                <div class="code-block" style="margin-top: 10px;">
+                    /* Pseudo-elementos para efectos */
+                    .btn::before,
+                    .btn::after {
+                    content: '';
+                    position: absolute;
+                    /* Posicionamiento y estilos */
+                    }
+
+                    /* Overflow hidden para contener efectos */
+                    .btn {
+                    position: relative;
+                    overflow: hidden;
+                    }
+
+                    /* Z-index para capas */
+                    .btn::before {
+                    z-index: -1; /* Detrás del texto */
+                    }
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h3>💡 Mejores Prácticas</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>Mantén las animaciones rápidas (0.2s - 0.4s)</li>
+                    <li>Usa <code>cursor: pointer</code> para indicar interactividad</li>
+                    <li>Añade estados <code>:active</code> y <code>:focus</code> para accesibilidad</li>
+                    <li>Considera el contraste de color para legibilidad</li>
+                    <li>Prueba en dispositivos táctiles (no hay hover)</li>
+                    <li>Usa <code>transform</code> en lugar de cambiar posición para mejor rendimiento</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Keyframes y Animaciones</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* KEYFRAMES Y ANIMACIONES */
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-30px);
+            }
+
+            60% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-10px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(10px);
+            }
+        }
+
+        @keyframes rotate360 {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes colorChange {
+            0% {
+                background-color: #3498db;
+            }
+
+            25% {
+                background-color: #e74c3c;
+            }
+
+            50% {
+                background-color: #2ecc71;
+            }
+
+            75% {
+                background-color: #f39c12;
+            }
+
+            100% {
+                background-color: #9b59b6;
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInRotate {
+            0% {
+                transform: translateX(-100%) rotate(-180deg);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            10%,
+            30% {
+                transform: scale(1.1);
+            }
+
+            20%,
+            40% {
+                transform: scale(0.95);
+            }
+        }
+
+        .anim-bounce {
+            width: 80px;
+            height: 80px;
+            background: #e74c3c;
+            border-radius: 50%;
+            animation: bounce 2s infinite;
+        }
+
+        .anim-pulse {
+            width: 80px;
+            height: 80px;
+            background: #3498db;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        .anim-shake {
+            width: 100px;
+            height: 100px;
+            background: #f39c12;
+            border-radius: 10px;
+            animation: shake 0.8s infinite;
+        }
+
+        .anim-rotate {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+            animation: rotate360 2s linear infinite;
+        }
+
+        .anim-colorChange {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            animation: colorChange 5s infinite;
+        }
+
+        .anim-fadeInScale {
+            width: 100px;
+            height: 100px;
+            background: #2ecc71;
+            border-radius: 10px;
+            animation: fadeInScale 2s infinite;
+        }
+
+        .anim-slideInRotate {
+            width: 100px;
+            height: 100px;
+            background: #9b59b6;
+            border-radius: 10px;
+            animation: slideInRotate 2s infinite;
+        }
+
+        .anim-heartbeat {
+            width: 80px;
+            height: 80px;
+            background: #e74c3c;
+            border-radius: 50%;
+            animation: heartbeat 1.3s infinite;
+        }
+
+        /* Control de animación */
+        .control-demo {
+            width: 100px;
+            height: 100px;
+            background: #667eea;
+            border-radius: 10px;
+            animation: rotate360 3s linear infinite;
+        }
+
+        .control-demo:hover {
+            animation-play-state: paused;
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .explanation code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-home">
+        <a href="index.html" class="btn-home">← Inicio</a>
+    </nav>
+
+    <div class="container">
+        <h1>4. Keyframes y Animaciones</h1>
+        <p class="subtitle">Crea secuencias de animación complejas con @keyframes</p>
+
+        <div class="content">
+            <div class="explanation">
+                <h3>¿Qué son los Keyframes?</h3>
+                <p>Los <code>@keyframes</code> permiten definir animaciones complejas especificando estados intermedios.
+                    A diferencia de las transiciones, las animaciones pueden ejecutarse automáticamente y repetirse.</p>
+                <div class="code-block" style="margin-top: 10px;">
+                    @keyframes nombreAnimacion {
+                    0% {
+                    /* Estado inicial */
+                    opacity: 0;
+                    transform: translateY(-50px);
+                    }
+                    50% {
+                    /* Estado intermedio */
+                    opacity: 0.5;
+                    }
+                    100% {
+                    /* Estado final */
+                    opacity: 1;
+                    transform: translateY(0);
+                    }
+                    }
+
+                    /* Aplicar la animación */
+                    .elemento {
+                    animation: nombreAnimacion 2s ease-in-out infinite;
+                    }
+                </div>
+            </div>
+
+            <h2 style="color: #667eea; margin: 30px 0 20px;">Animaciones Clásicas</h2>
+
+            <div class="demo-grid">
+                <!-- Bounce -->
+                <div class="demo-item">
+                    <div class="demo-label">Bounce</div>
+                    <div class="anim-bounce"></div>
+                    <small>Efecto de rebote</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: bounce 2s infinite;
+                    </div>
+                </div>
+
+                <!-- Pulse -->
+                <div class="demo-item">
+                    <div class="demo-label">Pulse</div>
+                    <div class="anim-pulse"></div>
+                    <small>Pulso continuo</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: pulse 1.5s infinite;
+                    </div>
+                </div>
+
+                <!-- Shake -->
+                <div class="demo-item">
+                    <div class="demo-label">Shake</div>
+                    <div class="anim-shake"></div>
+                    <small>Sacudida horizontal</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: shake 0.8s infinite;
+                    </div>
+                </div>
+
+                <!-- Rotate -->
+                <div class="demo-item">
+                    <div class="demo-label">Rotate</div>
+                    <div class="anim-rotate"></div>
+                    <small>Rotación continua</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: rotate360 2s linear infinite;
+                    </div>
+                </div>
+
+                <!-- Color Change -->
+                <div class="demo-item">
+                    <div class="demo-label">Color Change</div>
+                    <div class="anim-colorChange"></div>
+                    <small>Cambio de colores</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: colorChange 5s infinite;
+                    </div>
+                </div>
+
+                <!-- Fade In Scale -->
+                <div class="demo-item">
+                    <div class="demo-label">Fade In Scale</div>
+                    <div class="anim-fadeInScale"></div>
+                    <small>Aparición con escala</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: fadeInScale 2s infinite;
+                    </div>
+                </div>
+
+                <!-- Slide In Rotate -->
+                <div class="demo-item">
+                    <div class="demo-label">Slide In Rotate</div>
+                    <div class="anim-slideInRotate"></div>
+                    <small>Deslizar y rotar</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: slideInRotate 2s infinite;
+                    </div>
+                </div>
+
+                <!-- Heartbeat -->
+                <div class="demo-item">
+                    <div class="demo-label">Heartbeat</div>
+                    <div class="anim-heartbeat"></div>
+                    <small>Latido de corazón</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation: heartbeat 1.3s infinite;
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="color: #667eea; margin: 40px 0 20px;">Control de Animación</h2>
+
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <div class="demo-label">animation-play-state</div>
+                    <div class="control-demo"></div>
+                    <small>Hover para pausar</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        .elemento:hover {
+                        animation-play-state: paused;
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation" style="margin-top: 40px;">
+                <h3>Propiedades de Animation</h3>
+                <div class="code-block" style="margin-top: 10px;">
+                    /* Forma completa */
+                    animation-name: bounce;
+                    animation-duration: 2s;
+                    animation-timing-function: ease-in-out;
+                    animation-delay: 0.5s;
+                    animation-iteration-count: infinite; /* o número */
+                    animation-direction: normal; /* reverse, alternate, alternate-reverse */
+                    animation-fill-mode: forwards; /* backwards, both, none */
+                    animation-play-state: running; /* paused */
+
+                    /* Forma abreviada */
+                    animation: bounce 2s ease-in-out 0.5s infinite alternate both;
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h3>animation-fill-mode</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><code>none</code>: No aplica estilos antes/después de la animación</li>
+                    <li><code>forwards</code>: Mantiene el estado final (100%)</li>
+                    <li><code>backwards</code>: Aplica estado inicial (0%) durante el delay</li>
+                    <li><code>both</code>: Combina forwards y backwards</li>
+                </ul>
+            </div>
+
+            <div class="explanation">
+                <h3>animation-direction</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><code>normal</code>: 0% → 100%</li>
+                    <li><code>reverse</code>: 100% → 0%</li>
+                    <li><code>alternate</code>: 0% → 100% → 0% (ida y vuelta)</li>
+                    <li><code>alternate-reverse</code>: 100% → 0% → 100%</li>
+                </ul>
+            </div>
+
+            <div class="explanation">
+                <h3>💡 Consejos</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>Usa nombres descriptivos para tus keyframes</li>
+                    <li><code>infinite</code> hace que la animación se repita indefinidamente</li>
+                    <li>Combina <code>alternate</code> con <code>infinite</code> para efectos de ida y vuelta</li>
+                    <li>Usa <code>fill-mode: forwards</code> para mantener el estado final</li>
+                    <li>Puedes animar múltiples propiedades en los mismos keyframes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

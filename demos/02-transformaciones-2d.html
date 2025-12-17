@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2. Transformaciones 2D</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* TRANSFORMACIONES 2D */
+        .transform-translate {
+            width: 100px;
+            height: 100px;
+            background: #e74c3c;
+            border-radius: 10px;
+            transition: transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .transform-translate:hover {
+            transform: translate(30px, -20px);
+        }
+
+        .transform-rotate {
+            width: 100px;
+            height: 100px;
+            background: #9b59b6;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+            cursor: pointer;
+        }
+
+        .transform-rotate:hover {
+            transform: rotate(360deg);
+        }
+
+        .transform-scale {
+            width: 100px;
+            height: 100px;
+            background: #1abc9c;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .transform-scale:hover {
+            transform: scale(1.5);
+        }
+
+        .transform-skew {
+            width: 100px;
+            height: 100px;
+            background: #f39c12;
+            border-radius: 10px;
+            transition: transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .transform-skew:hover {
+            transform: skew(20deg, 10deg);
+        }
+
+        .transform-combined {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            cursor: pointer;
+        }
+
+        .transform-combined:hover {
+            transform: translate(20px, -20px) rotate(45deg) scale(1.3);
+        }
+
+        .transform-origin-demo {
+            width: 100px;
+            height: 100px;
+            background: #3498db;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .transform-origin-demo::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: red;
+            border-radius: 50%;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        .transform-origin-demo:hover {
+            transform: rotate(180deg);
+            transform-origin: top left;
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .explanation code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-home">
+        <a href="index.html" class="btn-home">← Inicio</a>
+    </nav>
+
+    <div class="container">
+        <h1>2. Transformaciones 2D</h1>
+        <p class="subtitle">Mueve, rota, escala e inclina elementos en el plano 2D</p>
+
+        <div class="content">
+            <div class="explanation">
+                <h3>¿Qué son las Transformaciones?</h3>
+                <p>Las transformaciones permiten modificar la posición, tamaño, rotación e inclinación de elementos sin
+                    afectar el flujo del documento.</p>
+                <p style="margin-top: 10px;"><strong>Ventaja clave:</strong> Las transformaciones son muy eficientes y
+                    no causan reflow del navegador.</p>
+            </div>
+
+            <h2 style="color: #667eea; margin: 30px 0 20px;">Transformaciones Básicas</h2>
+
+            <div class="demo-grid">
+                <!-- Translate -->
+                <div class="demo-item">
+                    <div class="demo-label">translate()</div>
+                    <div class="transform-translate"></div>
+                    <small>Mueve el elemento</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transform: translate(30px, -20px);
+                        /* X: 30px derecha */
+                        /* Y: 20px arriba */
+                    </div>
+                </div>
+
+                <!-- Rotate -->
+                <div class="demo-item">
+                    <div class="demo-label">rotate()</div>
+                    <div class="transform-rotate"></div>
+                    <small>Rota el elemento</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transform: rotate(360deg);
+                        /* Rotación completa */
+                    </div>
+                </div>
+
+                <!-- Scale -->
+                <div class="demo-item">
+                    <div class="demo-label">scale()</div>
+                    <div class="transform-scale"></div>
+                    <small>Cambia el tamaño</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transform: scale(1.5);
+                        /* 150% del tamaño original */
+                    </div>
+                </div>
+
+                <!-- Skew -->
+                <div class="demo-item">
+                    <div class="demo-label">skew()</div>
+                    <div class="transform-skew"></div>
+                    <small>Inclina el elemento</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transform: skew(20deg, 10deg);
+                        /* X: 20deg, Y: 10deg */
+                    </div>
+                </div>
+
+                <!-- Combinadas -->
+                <div class="demo-item">
+                    <div class="demo-label">Combinadas</div>
+                    <div class="transform-combined"></div>
+                    <small>Múltiples transformaciones</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transform:
+                        translate(20px, -20px)
+                        rotate(45deg)
+                        scale(1.3);
+                    </div>
+                </div>
+
+                <!-- Transform Origin -->
+                <div class="demo-item">
+                    <div class="demo-label">transform-origin</div>
+                    <div class="transform-origin-demo"></div>
+                    <small>Punto rojo = origen de rotación</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transform-origin: top left;
+                        transform: rotate(180deg);
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation" style="margin-top: 40px;">
+                <h3>Funciones de Transformación 2D</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><code>translate(x, y)</code>: Mueve el elemento (también: translateX, translateY)</li>
+                    <li><code>rotate(ángulo)</code>: Rota el elemento (deg, rad, turn)</li>
+                    <li><code>scale(x, y)</code>: Escala el elemento (también: scaleX, scaleY)</li>
+                    <li><code>skew(x, y)</code>: Inclina el elemento (también: skewX, skewY)</li>
+                    <li><code>matrix(a,b,c,d,e,f)</code>: Transformación matricial (avanzado)</li>
+                </ul>
+            </div>
+
+            <div class="explanation">
+                <h3>transform-origin</h3>
+                <p>Define el punto de origen para las transformaciones. Por defecto es <code>center center</code> (50%
+                    50%).</p>
+                <div class="code-block" style="margin-top: 10px;">
+                    /* Palabras clave */
+                    transform-origin: top left;
+                    transform-origin: bottom right;
+                    transform-origin: center;
+
+                    /* Valores específicos */
+                    transform-origin: 50px 50px;
+                    transform-origin: 0 0;
+                    transform-origin: 100% 100%;
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h3>💡 Consejos</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>El orden de las transformaciones importa: <code>translate rotate</code> ≠
+                        <code>rotate translate</code></li>
+                    <li>Usa <code>transform</code> en lugar de <code>top/left</code> para mejor rendimiento</li>
+                    <li>Combina con <code>transition</code> para animaciones suaves</li>
+                    <li><code>scale(0)</code> hace invisible un elemento (pero sigue ocupando espacio)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

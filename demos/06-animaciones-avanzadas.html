@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6. Animaciones Avanzadas</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ANIMACIONES AVANZADAS */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 5px #667eea, 0 0 10px #667eea;
+            }
+
+            50% {
+                box-shadow: 0 0 20px #667eea, 0 0 30px #667eea, 0 0 40px #667eea;
+            }
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes typing {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        @keyframes morphing {
+
+            0%,
+            100% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            }
+
+            25% {
+                border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%;
+            }
+
+            50% {
+                border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+            }
+
+            75% {
+                border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%;
+            }
+        }
+
+        @keyframes neon {
+
+            0%,
+            100% {
+                text-shadow:
+                    0 0 10px #fff,
+                    0 0 20px #fff,
+                    0 0 30px #667eea,
+                    0 0 40px #667eea;
+            }
+
+            50% {
+                text-shadow:
+                    0 0 5px #fff,
+                    0 0 10px #fff,
+                    0 0 15px #667eea,
+                    0 0 20px #667eea;
+            }
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                clip-path: polygon(0% 45%,
+                        15% 44%,
+                        33% 50%,
+                        54% 60%,
+                        70% 61%,
+                        84% 59%,
+                        100% 52%,
+                        100% 100%,
+                        0% 100%);
+            }
+
+            50% {
+                clip-path: polygon(0% 60%,
+                        16% 65%,
+                        34% 66%,
+                        51% 62%,
+                        67% 50%,
+                        84% 45%,
+                        100% 46%,
+                        100% 100%,
+                        0% 100%);
+            }
+        }
+
+        .anim-float {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .anim-glow {
+            width: 100px;
+            height: 100px;
+            background: #667eea;
+            border-radius: 10px;
+            animation: glow 2s infinite;
+        }
+
+        .anim-gradient {
+            width: 150px;
+            height: 100px;
+            background: linear-gradient(270deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 800% 800%;
+            border-radius: 10px;
+            animation: gradient 4s ease infinite;
+        }
+
+        .typing-demo {
+            width: 100%;
+            max-width: 280px;
+            overflow: hidden;
+            border-right: 3px solid #667eea;
+            white-space: nowrap;
+            animation:
+                typing 3.5s steps(30, end),
+                blink 0.75s step-end infinite;
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        .anim-morphing {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            animation: morphing 8s ease-in-out infinite;
+        }
+
+        .neon-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #fff;
+            animation: neon 1.5s ease-in-out infinite;
+        }
+
+        .wave-container {
+            width: 200px;
+            height: 100px;
+            background: #667eea;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wave {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.3));
+            animation: wave 3s ease-in-out infinite;
+        }
+
+        /* Partículas */
+        @keyframes particle {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .particle-container {
+            width: 150px;
+            height: 150px;
+            background: #667eea;
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            animation: particle 1s ease-out forwards;
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .explanation code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-home">
+        <a href="index.html" class="btn-home">← Inicio</a>
+    </nav>
+
+    <div class="container">
+        <h1>6. Animaciones Avanzadas</h1>
+        <p class="subtitle">Efectos sofisticados y técnicas profesionales</p>
+
+        <div class="content">
+            <div class="explanation">
+                <h3>Técnicas Avanzadas</h3>
+                <p>Estas animaciones combinan múltiples conceptos y propiedades CSS para crear efectos visuales
+                    impactantes. Son ideales para destacar elementos importantes y mejorar la experiencia del usuario.
+                </p>
+            </div>
+
+            <h2 style="color: #667eea; margin: 30px 0 20px;">Efectos Visuales</h2>
+
+            <div class="demo-grid">
+                <!-- Float -->
+                <div class="demo-item">
+                    <div class="demo-label">Float</div>
+                    <div class="anim-float"></div>
+                    <small>Flotación suave</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        @keyframes float {
+                        0%, 100% { transform: translateY(0); }
+                        50% { transform: translateY(-20px); }
+                        }
+                    </div>
+                </div>
+
+                <!-- Glow -->
+                <div class="demo-item">
+                    <div class="demo-label">Glow</div>
+                    <div class="anim-glow"></div>
+                    <small>Efecto de brillo</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        @keyframes glow {
+                        0%, 100% {
+                        box-shadow: 0 0 5px #667eea;
+                        }
+                        50% {
+                        box-shadow: 0 0 40px #667eea;
+                        }
+                        }
+                    </div>
+                </div>
+
+                <!-- Gradient Animation -->
+                <div class="demo-item">
+                    <div class="demo-label">Gradient Animation</div>
+                    <div class="anim-gradient"></div>
+                    <small>Gradiente animado</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        background-size: 800% 800%;
+                        animation: gradient 4s ease infinite;
+                    </div>
+                </div>
+
+                <!-- Typing Effect -->
+                <div class="demo-item">
+                    <div class="demo-label">Typing Effect</div>
+                    <div class="typing-demo">Efecto máquina de escribir</div>
+                    <small>Texto animado</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        animation:
+                        typing 3.5s steps(30),
+                        blink 0.75s step-end infinite;
+                    </div>
+                </div>
+
+                <!-- Morphing -->
+                <div class="demo-item">
+                    <div class="demo-label">Morphing</div>
+                    <div class="anim-morphing"></div>
+                    <small>Formas orgánicas</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        @keyframes morphing {
+                        0% { border-radius: 30% 70%... }
+                        50% { border-radius: 50% 50%... }
+                        }
+                    </div>
+                </div>
+
+                <!-- Neon Text -->
+                <div class="demo-item">
+                    <div class="demo-label">Neon Text</div>
+                    <div class="neon-text">NEON</div>
+                    <small>Texto neón</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        text-shadow:
+                        0 0 10px #fff,
+                        0 0 30px #667eea;
+                    </div>
+                </div>
+
+                <!-- Wave -->
+                <div class="demo-item">
+                    <div class="demo-label">Wave</div>
+                    <div class="wave-container">
+                        <div class="wave"></div>
+                    </div>
+                    <small>Efecto de onda</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.7rem;">
+                        clip-path: polygon(...);
+                        animation: wave 3s infinite;
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation" style="margin-top: 40px;">
+                <h3>Propiedades Avanzadas</h3>
+                <div class="code-block" style="margin-top: 10px;">
+                    /* Box Shadow - Múltiples sombras */
+                    box-shadow:
+                    0 0 10px #667eea,
+                    0 0 20px #667eea,
+                    0 0 30px #667eea;
+
+                    /* Text Shadow - Efecto neón */
+                    text-shadow:
+                    0 0 10px #fff,
+                    0 0 20px #fff,
+                    0 0 30px #667eea;
+
+                    /* Clip Path - Formas personalizadas */
+                    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+
+                    /* Filter - Efectos visuales */
+                    filter: blur(5px) brightness(1.2) contrast(1.1);
+
+                    /* Backdrop Filter - Glassmorphism */
+                    backdrop-filter: blur(10px) saturate(180%);
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h3>Animaciones con Variables CSS</h3>
+                <div class="code-block" style="margin-top: 10px;">
+                    :root {
+                    --duracion: 2s;
+                    --color-inicio: #3498db;
+                    --color-fin: #e74c3c;
+                    }
+
+                    @keyframes cambioColor {
+                    from { background-color: var(--color-inicio); }
+                    to { background-color: var(--color-fin); }
+                    }
+
+                    .elemento {
+                    animation: cambioColor var(--duracion) infinite;
+                    }
+                </div>
+            </div>
+
+            <div class="explanation">
+                <h3>💡 Consejos de Rendimiento</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>Anima solo <code>transform</code> y <code>opacity</code> para mejor rendimiento</li>
+                    <li>Usa <code>will-change</code> para animaciones complejas (con moderación)</li>
+                    <li>Evita animar <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code></li>
+                    <li>Usa <code>transform: translateZ(0)</code> para forzar aceleración GPU</li>
+                    <li>Limita el número de elementos animados simultáneamente</li>
+                    <li>Respeta <code>prefers-reduced-motion</code> para accesibilidad</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1. Transiciones CSS</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* TRANSICIONES ESPECÍFICAS */
+        .transition-basic {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .transition-basic:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .transition-color {
+            width: 150px;
+            height: 150px;
+            background-color: #3498db;
+            border-radius: 15px;
+            transition: background-color 0.5s ease-in-out;
+            cursor: pointer;
+        }
+
+        .transition-color:hover {
+            background-color: #e74c3c;
+        }
+
+        .transition-multiple {
+            width: 150px;
+            height: 150px;
+            background: #2ecc71;
+            border-radius: 15px;
+            transition:
+                transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+                background-color 0.3s ease,
+                border-radius 0.3s ease;
+            cursor: pointer;
+        }
+
+        .transition-multiple:hover {
+            transform: rotate(180deg) scale(1.2);
+            background: #f39c12;
+            border-radius: 50%;
+        }
+
+        .transition-opacity {
+            width: 150px;
+            height: 150px;
+            background: #9b59b6;
+            border-radius: 15px;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+            cursor: pointer;
+        }
+
+        .transition-opacity:hover {
+            opacity: 0.3;
+        }
+
+        .transition-shadow {
+            width: 150px;
+            height: 150px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .transition-shadow:hover {
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .transition-delay {
+            width: 150px;
+            height: 150px;
+            background: #e74c3c;
+            border-radius: 15px;
+            transition: all 0.3s ease 0.2s;
+            cursor: pointer;
+        }
+
+        .transition-delay:hover {
+            transform: translateY(-20px);
+            background: #c0392b;
+        }
+
+        .explanation {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .explanation h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .explanation code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="nav-home">
+        <a href="index.html" class="btn-home">← Inicio</a>
+    </nav>
+
+    <div class="container">
+        <h1>1. Transiciones CSS</h1>
+        <p class="subtitle">Cambios suaves entre estados de elementos</p>
+
+        <div class="content">
+            <div class="explanation">
+                <h3>¿Qué son las Transiciones?</h3>
+                <p>Las transiciones permiten cambiar los valores de las propiedades CSS de forma gradual durante un
+                    período de tiempo. Son perfectas para efectos hover, focus y cambios de estado.</p>
+                <p style="margin-top: 10px;"><strong>Sintaxis básica:</strong></p>
+                <code>transition: propiedad duración timing-function delay;</code>
+            </div>
+
+            <h2 style="color: #667eea; margin: 30px 0 20px;">Ejemplos Interactivos</h2>
+            <p style="margin-bottom: 20px; color: #666;">Pasa el mouse sobre cada elemento para ver el efecto</p>
+
+            <div class="demo-grid">
+                <!-- Transición Básica -->
+                <div class="demo-item">
+                    <div class="demo-label">Transición Básica</div>
+                    <div class="transition-basic"></div>
+                    <small>Scale + Box Shadow</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transition: all 0.3s ease;
+                        transform: scale(1.1);
+                    </div>
+                </div>
+
+                <!-- Cambio de Color -->
+                <div class="demo-item">
+                    <div class="demo-label">Cambio de Color</div>
+                    <div class="transition-color"></div>
+                    <small>Azul → Rojo</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transition: background-color 0.5s ease-in-out;
+                    </div>
+                </div>
+
+                <!-- Múltiples Propiedades -->
+                <div class="demo-item">
+                    <div class="demo-label">Múltiples Propiedades</div>
+                    <div class="transition-multiple"></div>
+                    <small>Rotate + Scale + Color + Border</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transition:
+                        transform 0.3s cubic-bezier(...),
+                        background-color 0.3s ease,
+                        border-radius 0.3s ease;
+                    </div>
+                </div>
+
+                <!-- Opacidad -->
+                <div class="demo-item">
+                    <div class="demo-label">Opacidad</div>
+                    <div class="transition-opacity"></div>
+                    <small>Fade Effect</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transition: opacity 0.4s ease;
+                        opacity: 0.3;
+                    </div>
+                </div>
+
+                <!-- Box Shadow -->
+                <div class="demo-item">
+                    <div class="demo-label">Box Shadow</div>
+                    <div class="transition-shadow">Hover</div>
+                    <small>Elevación con Sombra</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transition: box-shadow 0.3s ease;
+                        box-shadow: 0 15px 40px rgba(...);
+                    </div>
+                </div>
+
+                <!-- Con Delay -->
+                <div class="demo-item">
+                    <div class="demo-label">Con Delay</div>
+                    <div class="transition-delay"></div>
+                    <small>Espera 0.2s antes de animar</small>
+                    <div class="code-block" style="margin-top: 15px; font-size: 0.75rem;">
+                        transition: all 0.3s ease 0.2s;
+                    </div>
+                </div>
+            </div>
+
+            <div class="explanation" style="margin-top: 40px;">
+                <h3>Propiedades de Transición</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><code>transition-property</code>: Qué propiedades animar (all, background-color, transform,
+                        etc.)</li>
+                    <li><code>transition-duration</code>: Duración de la transición (0.3s, 500ms, etc.)</li>
+                    <li><code>transition-timing-function</code>: Curva de aceleración (ease, linear, ease-in-out, etc.)
+                    </li>
+                    <li><code>transition-delay</code>: Tiempo de espera antes de iniciar (0s, 0.2s, etc.)</li>
+                </ul>
+            </div>
+
+            <div class="explanation">
+                <h3>💡 Consejos</h3>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>Usa <code>all</code> para animar todas las propiedades que cambien</li>
+                    <li>Especifica propiedades individuales para mejor rendimiento</li>
+                    <li>Las duraciones entre 0.2s y 0.5s suelen sentirse más naturales</li>
+                    <li>Combina con <code>transform</code> y <code>opacity</code> para mejor rendimiento</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
